@@ -1,0 +1,33 @@
+num_nodes: 10
+min_neighbors: 2
+max_neighbors: 9
+resources:
+  n1: [r_center]
+  n2: [r_a]
+  n3: [r_b]
+  n4: [r_a]
+  n5: [r_c]
+  n6: [r_b, r_rare]
+  n7: [r_a]
+  n8: [r_c]
+  n9: [r_b]
+  n10: [r_d]
+edges:
+  - [n1, n2]
+  - [n1, n3]
+  - [n1, n4]
+  - [n1, n5]
+  - [n1, n6]
+  - [n1, n7]
+  - [n1, n8]
+  - [n1, n9]
+  - [n1, n10]
+  - [n2, n3]
+  - [n3, n4]
+  - [n4, n5]
+  - [n5, n6]
+  - [n6, n7]
+  - [n7, n8]
+  - [n8, n9]
+  - [n9, n10]
+  - [n10, n2]
