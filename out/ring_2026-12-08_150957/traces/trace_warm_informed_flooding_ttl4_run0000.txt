@@ -1,0 +1,25 @@
+# search trace
+scenario: warm
+algorithm: informed_flooding
+ttl: 4
+run: 0
+source: n9
+resource: r1
+resource_home: n5
+distance: 2
+found: 1
+messages: 11
+nodes_involved: 5
+
+# trace (step | kind | from | to | ttl_after)
+  1 | query      | n9 | n10 | 3
+  2 | query      | n9 | n7 | 3
+  3 | query      | n9 | n8 | 3
+  4 | query      | n10 | n8 | 2
+  5 | query      | n7 | n5 | 2
+  6 | query      | n7 | n6 | 2
+  7 | query      | n7 | n8 | 2
+  8 | query      | n8 | n7 | 2
+  9 | query      | n8 | n10 | 2
+ 10 | reply      | n5 | n7 | -
+ 11 | reply      | n7 | n9 | -

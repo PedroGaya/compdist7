@@ -1,0 +1,21 @@
+# search trace
+scenario: cold
+algorithm: flooding
+ttl: 3
+run: 20
+source: n2
+resource: r6
+resource_home: n4
+distance: 1
+found: 1
+messages: 7
+nodes_involved: 4
+
+# trace (step | kind | from | to | ttl_after)
+  1 | query      | n2 | n1 | 2
+  2 | query      | n2 | n3 | 2
+  3 | query      | n2 | n4 | 2
+  4 | query      | n1 | n3 | 1
+  5 | query      | n3 | n5 | 1
+  6 | query      | n3 | n1 | 1
+  7 | reply      | n4 | n2 | -

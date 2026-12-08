@@ -18,14 +18,24 @@ def list_runs(outroot):
     )
 
 
+def read_network_name(run_dir):
+    p = Path(run_dir) / "network.txt"
+    if p.exists():
+        return p.read_text(encoding="utf-8").strip()
+    return Path(run_dir).name
+
+
 def collect_images(runs):
     index = {}
     for run in runs:
+        net = read_network_name(run)
         for png in sorted(run.glob("*.png")):
-            index.setdefault(png.name, []).append((run, png))
+            key = (net, png.name)
+            index.setdefault(key, []).append((run, png))
     return index
 
-def build_combined(entries, out_path, n_max):
+
+def build_combined(entries, out_path, title, n_max):
     picked = entries[:n_max]
     if len(picked) < 2:
         return False
@@ -48,19 +58,18 @@ def build_combined(entries, out_path, n_max):
         ax.set_title(run.name, fontsize=12)
         ax.axis("off")
 
-    fig.suptitle(out_path.stem, fontsize=14, fontweight="bold", y=0.99)
+    fig.suptitle(title, fontsize=14, fontweight="bold", y=0.99)
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     fig.savefig(out_path, dpi=130, bbox_inches="tight", pad_inches=0.15)
     plt.close(fig)
     return True
 
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--outroot", default="out")
-    p.add_argument("--combined", default=None,
-                   help="diretorio de saida (padrao: out/combined)")
-    p.add_argument("--n", type=int, default=3,
-                   help="quantas runs recentes combinar (padrao: 3)")
+    p.add_argument("--combined", default=None)
+    p.add_argument("--n", type=int, default=3)
     args = p.parse_args()
 
     runs = list_runs(args.outroot)
@@ -74,18 +83,19 @@ def main():
 
     index = collect_images(runs)
     print(f"Runs encontradas: {len(runs)}")
-    print(f"Tipos de grafico: {len(index)}")
+    print(f"Grupos (network, graph): {len(index)}")
     print(f"Saida: {combined_dir}\n")
 
     made = skipped = 0
-    for filename, entries in sorted(index.items()):
+    for (net, filename), entries in sorted(index.items()):
         if len(entries) < 2:
-            print(f"  PULADO (so {len(entries)} run tem este grafico): {filename}")
+            print(f"  PULADO ({len(entries)} run): {net} | {filename}")
             skipped += 1
             continue
-        out_path = combined_dir / filename
-        if build_combined(entries, out_path, n_max=args.n):
-            print(f"  {filename} ({len(entries[:args.n])} runs)")
+        out_path = combined_dir / f"{net}_{filename}"
+        title = f"{net} | {filename}"
+        if build_combined(entries, out_path, title, n_max=args.n):
+            print(f"  {out_path.name} ({len(entries[:args.n])} runs)")
             made += 1
         else:
             skipped += 1

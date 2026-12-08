@@ -1,0 +1,20 @@
+# search trace
+scenario: cold
+algorithm: informed_random_walk
+ttl: 4
+run: 40
+source: n8
+resource: r_d
+resource_home: n10
+distance: 2
+found: 1
+messages: 6
+nodes_involved: 4
+
+# trace (step | kind | from | to | ttl_after)
+  1 | query      | n8 | n7 | 3
+  2 | query      | n7 | n6 | 2
+  3 | query      | n6 | n10 | 1
+  4 | reply      | n10 | n6 | -
+  5 | reply      | n6 | n7 | -
+  6 | reply      | n7 | n8 | -

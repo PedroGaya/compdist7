@@ -1,0 +1,15 @@
+# search trace
+scenario: cold
+algorithm: informed_flooding
+ttl: 5
+run: 20
+source: n8
+resource: r_a
+resource_home: n8
+distance: 0
+found: 1
+messages: 0
+nodes_involved: 1
+
+# trace (step | kind | from | to | ttl_after)
+(no messages exchanged)

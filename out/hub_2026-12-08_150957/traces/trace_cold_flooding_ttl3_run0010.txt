@@ -1,0 +1,15 @@
+# search trace
+scenario: cold
+algorithm: flooding
+ttl: 3
+run: 10
+source: n6
+resource: r_rare
+resource_home: n6
+distance: 0
+found: 1
+messages: 0
+nodes_involved: 1
+
+# trace (step | kind | from | to | ttl_after)
+(no messages exchanged)

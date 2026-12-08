@@ -1,0 +1,34 @@
+# search trace
+scenario: warm
+algorithm: informed_flooding
+ttl: 5
+run: 20
+source: n2
+resource: r_rare
+resource_home: n6
+distance: 2
+found: 1
+messages: 19
+nodes_involved: 6
+
+# trace (step | kind | from | to | ttl_after)
+  1 | query      | n2 | n10 | 4
+  2 | query      | n2 | n1 | 4
+  3 | query      | n2 | n3 | 4
+  4 | query      | n10 | n9 | 3
+  5 | query      | n10 | n1 | 3
+  6 | query      | n1 | n5 | 3
+  7 | query      | n1 | n8 | 3
+  8 | query      | n1 | n3 | 3
+  9 | query      | n1 | n9 | 3
+ 10 | query      | n1 | n10 | 3
+ 11 | query      | n1 | n6 | 3
+ 12 | query      | n1 | n7 | 3
+ 13 | query      | n1 | n4 | 3
+ 14 | query      | n3 | n1 | 3
+ 15 | query      | n3 | n4 | 3
+ 16 | query      | n9 | n1 | 2
+ 17 | query      | n9 | n8 | 2
+ 18 | cache_hit  | n5 | n6 | -
+ 19 | reply      | n5 | n1 | -
+ 20 | reply      | n1 | n2 | -

@@ -13,7 +13,7 @@ def latest_run(outroot="out"):
     root = Path(outroot)
     if not root.exists():
         return None
-    runs = [p for p in root.iterdir() if p.is_dir()]
+    runs = [p for p in root.iterdir() if p.is_dir() and p.name != "combined"]
     if not runs:
         return None
     return max(runs, key=lambda p: p.name)
@@ -37,7 +37,7 @@ def _resources(cfg, node):
     return rs
 
 
-def render_network(cfg, path):
+def render_network(cfg, net_name, path):
     nodes = list(cfg["resources"].keys())
     n = len(nodes)
     pos = {}
@@ -73,7 +73,8 @@ def render_network(cfg, path):
     ax.set_ylim(-1.6, 1.6)
     ax.set_aspect("equal")
     ax.axis("off")
-    ax.set_title(f"Rede P2P - {n} nos, {len(_edges(cfg))} arestas", fontsize=14)
+    ax.set_title(f"{net_name} - Rede P2P ({n} nos, {len(_edges(cfg))} arestas)",
+                 fontsize=14)
 
     fig.tight_layout()
     fig.savefig(path, dpi=130, bbox_inches="tight")
@@ -84,13 +85,14 @@ def render_network(cfg, path):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("config", help="arquivo de configuracao (ex: test.yaml)")
-    p.add_argument("--run", default=None,
-                   help="diretorio da run (padrao: mais recente em out/, ou cria nova)")
+    p.add_argument("--run", default=None)
     p.add_argument("--outroot", default="out")
     args = p.parse_args()
 
     with open(args.config, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
+
+    net_name = Path(args.config).stem
 
     if args.run:
         run_dir = Path(args.run)
@@ -98,11 +100,13 @@ def main():
         run_dir = latest_run(args.outroot)
         if run_dir is None:
             ts = datetime.now().strftime("%Y-%m-%d_%H%M%S")
-            run_dir = Path(args.outroot) / ts
+            run_dir = Path(args.outroot) / f"{net_name}_{ts}"
 
     run_dir.mkdir(parents=True, exist_ok=True)
-    print(f"Run: {run_dir}")
-    render_network(cfg, run_dir / "network.png")
+    (run_dir / "network.txt").write_text(net_name, encoding="utf-8")
+    print(f"Rede: {net_name}")
+    print(f"Run : {run_dir}")
+    render_network(cfg, net_name, run_dir / "network.png")
 
 
 if __name__ == "__main__":

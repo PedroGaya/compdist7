@@ -1,0 +1,33 @@
+# search trace
+scenario: warm
+algorithm: flooding
+ttl: 5
+run: 20
+source: n8
+resource: r6
+resource_home: n4
+distance: 3
+found: 1
+messages: 19
+nodes_involved: 8
+
+# trace (step | kind | from | to | ttl_after)
+  1 | query      | n8 | n9 | 4
+  2 | query      | n8 | n7 | 4
+  3 | query      | n8 | n10 | 4
+  4 | query      | n9 | n10 | 3
+  5 | query      | n9 | n7 | 3
+  6 | query      | n7 | n5 | 3
+  7 | query      | n7 | n9 | 3
+  8 | query      | n7 | n6 | 3
+  9 | query      | n10 | n9 | 3
+ 10 | query      | n5 | n6 | 2
+ 11 | query      | n5 | n3 | 2
+ 12 | query      | n5 | n4 | 2
+ 13 | query      | n6 | n5 | 2
+ 14 | query      | n6 | n4 | 2
+ 15 | query      | n3 | n2 | 1
+ 16 | query      | n3 | n1 | 1
+ 17 | reply      | n4 | n5 | -
+ 18 | reply      | n5 | n7 | -
+ 19 | reply      | n7 | n8 | -

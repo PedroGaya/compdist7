@@ -1,0 +1,17 @@
+# search trace
+scenario: cold
+algorithm: informed_flooding
+ttl: 1
+run: 10
+source: n6
+resource: r_d
+resource_home: n10
+distance: 2
+found: 0
+messages: 3
+nodes_involved: 4
+
+# trace (step | kind | from | to | ttl_after)
+  1 | query      | n6 | n5 | 0
+  2 | query      | n6 | n1 | 0
+  3 | query      | n6 | n7 | 0
